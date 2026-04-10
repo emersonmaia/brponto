@@ -1,0 +1,53 @@
+async function finalizarJornada(funcionarioId: string, horarioSaidaReal: Date) {
+  return await db.transaction(async (trx) => {
+    
+    // 1. Busca o registro aberto e a configuração de automação
+    const registro = await trx('registros_ponto')
+      .where({ funcionario_id: funcionarioId, status: 'aberto' })
+      .first();
+
+    const jornada = await trx('jornadas_padrao')
+      .join('funcionarios', 'funcionarios.jornada_id', 'jornadas_padrao.id')
+      .where('funcionarios.id', funcionarioId)
+      .first();
+
+    if (!registro) throw new Error("Nenhum registro de ponto em aberto encontrado.");
+
+    const dataRef = registro.data_referencia;
+    let batidasParaInserir = [];
+
+    // 2. Função interna para validar se o intervalo deve ser criado
+    const processarIntervaloAuto = (inicioStr: string, fimStr: string, habilitado: boolean, desc: string) => {
+      const hInicio = combinarDataHora(dataRef, inicioStr);
+      const hFim = combinarDataHora(dataRef, fimStr);
+
+      // REGRA DE OURO: Só cria o intervalo se a saída real foi DEPOIS do fim do intervalo
+      if (habilitado && horarioSaidaReal > hFim) {
+        batidasParaInserir.push(
+          { registro_ponto_id: registro.id, horario: hInicio, tipo: 'saida', origem_batida: 'automatica', descricao: `Início ${desc}` },
+          { registro_ponto_id: registro.id, horario: hFim, tipo: 'entrada', origem_batida: 'automatica', descricao: `Fim ${desc}` }
+        );
+      }
+    };
+
+    // 3. Processa cada intervalo condicionalmente
+    processarIntervaloAuto(jornada.cafe_manha_inicio, jornada.cafe_manha_fim, jornada.auto_cafe_manha, "Café Manhã");
+    processarIntervaloAuto(jornada.intervalo_almoco_inicio, jornada.intervalo_almoco_fim, jornada.auto_almoco, "Almoço");
+    processarIntervaloAuto(jornada.cafe_tarde_inicio, jornada.cafe_tarde_fim, jornada.auto_cafe_tarde, "Café Tarde");
+
+    // 4. Insere a SAÍDA REAL (Manual)
+    batidasParaInserir.push({
+      registro_ponto_id: registro.id,
+      horario: horarioSaidaReal,
+      tipo: 'saida',
+      origem_batida: 'manual',
+      descricao: 'Saída Final'
+    });
+
+    // 5. Salva no banco e fecha o dia
+    await trx('batidas_detalhadas').insert(batidasParaInserir);
+    await trx('registros_ponto').where({ id: registro.id }).update({ status: 'finalizado' });
+
+    return { message: "Ponto finalizado. Intervalos automáticos processados com base no horário de saída." };
+  });
+}

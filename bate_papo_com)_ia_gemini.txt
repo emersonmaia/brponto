@@ -1,0 +1,850 @@
+Para criar arquivos de skills no Cursor, Antigravity e outras ferramentas de "vibe coding", você deve seguir uma estrutura baseada em arquivos Markdown (.md) que definem comportamentos, scripts e referências para os agentes de IA. 
+YouTube
+YouTube
+ +1
+Abaixo estão os passos detalhados para cada ferramenta:
+1. Criando Skills no Cursor
+O Cursor utiliza o conceito de Agent Skills para permitir que a IA execute tarefas específicas, como rodar testes ou extrair dados de PDFs. 
+YouTube
+YouTube
+ +1
+Método Automático: No chat do Cursor, digite o comando /create-skill e descreva o que você quer que a skill faça. A IA gerará a estrutura básica para você.
+Método Manual:
+Crie uma pasta em .cursor/skills/nome-da-sua-skill/ na raiz do seu projeto.
+Dentro dessa pasta, crie um arquivo chamado skill.md.
+Estruture o arquivo com um título, descrição e passos numerados:
+markdown
+# Nome da Skill (ex: Deploy para Staging)
+Descrição curta do que a skill faz.
+1. Rode o conjunto de testes.
+2. Compile o bundle de produção.
+3. Execute o comando de deploy.
+Use o código com cuidado.
+
+Onde salvar: As skills podem ser salvas em .cursor/skills/ (nível de projeto) ou em ~/.cursor/skills/ (globalmente para todos os seus projetos). 
+Cursor
+Cursor
+ +2
+2. Criando Skills no Antigravity
+No Antigravity, as skills são tratadas como pacotes de automação que combinam prompts de sistema com scripts determinísticos. 
+YouTube
+YouTube
+ +1
+Estrutura de Pasta: Organize sua skill em uma pasta contendo:
+System Prompt: Um arquivo Markdown conciso com as instruções para o agente.
+Arquivos de Referência: PDFs, imagens ou documentos que servem como base de conhecimento para a skill.
+Scripts de Execução: Arquivos em Python ou JavaScript que realizam ações reais (como chamadas de API ou manipulação de arquivos).
+Uso: Você pode salvar essas skills globalmente para acessá-las via terminal ou localmente no projeto para compartilhar com a equipe. 
+YouTube
+YouTube
+ +1
+3. Diferença entre Skills e Rules (.cursorrules)
+Muitos usuários confundem os dois, mas eles funcionam de forma diferente:
+Rules (.cursorrules ou .cursor/rules/): São contextos estáticos. Elas definem padrões de código (ex: "Use sempre TypeScript") e são lidas pela IA em cada prompt para manter a consistência do projeto.
+Skills: São capacidades dinâmicas. Elas permitem que a IA execute sequências de comandos complexas ou utilize ferramentas específicas para resolver uma tarefa sob demanda. 
+YouTube
+YouTube
+ +4
+Dicas de Boas Práticas
+Foco Único: Crie skills para tarefas específicas e repetíveis, em vez de tentar fazer uma "skill universal".
+Exemplos: Inclua exemplos de entrada e saída esperada no arquivo skill.md para melhorar a precisão da IA.
+Repositórios de Inspiração: Você pode encontrar modelos prontos em sites como o cursor.directory para copiar e adaptar ao seu fluxo de trabalho. 
+YouTube
+YouTube
+ +3
+Você gostaria de um exemplo de script Python para integrar como ferramenta em uma dessas skills?
+
+
+
+
+
+undefined
+undefined
+undefined
+12 sites
+How to Use Cursor's .cursorrules for Better AI Code
+Software engineers can utilize cursor rules to enhance the quality of outputs from Cursor. There are two methods for adding cursor...
+
+YouTube
+·
+James Phoenix
+
+3:53
+Cursor AI Dev Best Practices Just Dropped And it's Good! + ...
+The team behind Cursor AI has released a master guide to coding with agents, reinforcing principles of AI development. This guide ...
+
+YouTube
+·
+Rob Shocks
+
+18:51
+Antigravity Skills: The CRAZIEST new feature (it will give you ...
+Antigravity Skills é uma nova funcionalidade lançada no Antigravity que permite aos usuários criar prompts reutilizáveis para dese...
+
+YouTube
+·
+Matheus Battisti - Hora de Codar
+
+21:33
+Mostrar tudo
+baseado nessa documentacao, me cria as skilss no formato correto em arquivos e ajuste o prompt se necessario, e me de um passo a paso para usar no cursor []
+09:00
+Com base no documento fornecido, estruturei as skills (habilidades) para o formato Markdown que o Cursor utiliza em sua pasta de configuração.
+Para que o Cursor reconheça essas habilidades automaticamente, você deve organizar os arquivos na seguinte estrutura de pastas:
+seu-projeto/.cursor/skills/[nome-da-skill]/skill.md
+Abaixo estão os conteúdos para cada arquivo e o guia de implementação:
+1. Skill: Especialista em RH
+Caminho: .cursor/skills/especialista-rh/skill.md
+markdown
+# Especialista em RH (Conformidade e Regras de Negócio)
+
+## Descrição
+Especialista em legislação trabalhista brasileira (Portaria 671 MTE) e LGPD, focado em estruturação de regras de negócio para sistemas de ponto eletrônico.
+
+## Habilidades
+* **Conformidade Legal:** Domínio da Portaria 671 e LGPD.
+* **Gestão de Pessoal:** Estruturação de cadastros (empresas, cargos, turnos e admissão).
+* **Controle de Jornada:** Auditoria via fotos, geolocalização e funcionamento offline.
+
+## Instruções de Uso
+Sempre que solicitado a definir regras de negócio ou fluxos de conformidade, utilize as diretrizes da Portaria 671 para validar a assinatura virtual e a integridade dos dados.
+Use o código com cuidado.
+
+2. Skill: Especialista em Cálculo de Folha
+Caminho: .cursor/skills/calculo-folha/skill.md
+markdown
+# Especialista em Cálculo de Folha de Pagamento
+
+## Descrição
+Especialista em lógica matemática aplicada a jornadas de trabalho e apuração de espelhos de ponto.
+
+## Habilidades
+* **Matemática de Jornada:** Cálculo de tempo total diário e mensal.
+* **Tratamento de Marcações:** Lógica de subtração de horas (saída - entrada) para até 4 batidas diárias.
+* **Jornadas Complexas:** Apuração de banco de horas, horas extras, adicional noturno e escalas 12x36.
+
+## Instruções de Uso
+Aplique algoritmos que garantam a precisão do tempo real trabalhado, tratando exceções de atrasos e horas excedentes conforme as normas sindicais.
+Use o código com cuidado.
+
+3. Skill: Desenvolvedor Full Stack
+Caminho: .cursor/skills/dev-fullstack/skill.md
+markdown
+# Desenvolvedor Full Stack (Arquitetura e Segurança)
+
+## Descrição
+Arquiteto de sistemas Web focado em stacks modernas e integridade de dados.
+
+## Habilidades
+* **Frontend:** React, Material UI, Data Grid, Formik, Yup e FullCalendar.
+* **Backend/DB:** Modelagem relacional PostgreSQL e gestão de status de registros ("Aberto"/"Finalizado").
+* **Segurança:** Implementação de travas lógicas para impedir marcações fora de ordem ou fraudes.
+
+## Instruções de Uso
+Sempre priorize a criação de travas no sistema: a segunda entrada exige a primeira saída, e a última saída bloqueia edições manuais.
+Use o código com cuidado.
+
+4. Prompt Otimizado para Criação da Aplicação
+Use este prompt no chat do Cursor (Ctrl+L ou Ctrl+K) para iniciar o projeto chamando as habilidades acima:
+"Atue como um time de especialistas (RH, Cálculo, Dev e Analista de Dados) para criar um Web App de Ponto Eletrônico.
+Arquitetura: Use React com Material UI no frontend e PostgreSQL no backend (p. 3).
+Regras de Negócio: Siga estritamente a Portaria 671/MTE e LGPD. Implemente geolocalização, captura de foto e modo offline (p. 2).
+Lógica: O sistema deve suportar 4 batidas diárias, calculando automaticamente horas extras e banco de horas, incluindo escala 12x36 (p. 3).
+Segurança: Crie o schema com status 'Aberto' e 'Finalizado'. Implemente travas para impedir batidas fora de ordem e garantir que a última saída bloqueie o registro (p. 3).
+Admin: Desenvolva um dashboard para o Gerente de RH com filtros por colaborador/período e exportação de espelho de ponto em PDF (p. 4).
+Comece estruturando o Schema do Banco de Dados e o Fluxo de Autenticação."
+Passo a Passo para usar no Cursor
+Crie a pasta do projeto: Abra uma pasta vazia no Cursor.
+Configure as Skills: Crie a pasta .cursor/skills/ e dentro dela crie as subpastas para cada perfil (RH, Cálculo, Dev, etc.), colando os conteúdos Markdown acima em arquivos skill.md.
+Crie as Regras Gerais (Opcional): Crie um arquivo .cursorrules na raiz para definir que a IA deve sempre consultar essas skills.
+Inicie o Chat: Pressione Ctrl + L e cole o Prompt Otimizado fornecido acima.
+Referencie os arquivos: Se necessário, você pode digitar @ no chat e selecionar a pasta .cursor/skills para garantir que a IA leia todo o contexto dos especialistas.
+Deseja que eu gere também as skills para o Gerente de RH e o Analista de Dados para completar o time?
+
+
+
+
+pra que serve o . antes da palavra cusor, como fasso isso no windows
+09:03
+O ponto . antes do nome de uma pasta (como em .cursor) serve para indicar que ela é uma pasta de configuração oculta (p. 1).
+Essa é uma convenção que veio de sistemas como Linux e macOS, mas que o Cursor e o VS Code adotaram para guardar instruções que pertencem apenas àquele projeto (como as suas skills e rules), sem "sujar" a sua lista de arquivos de código principal.
+Aqui está como você faz isso no Windows:
+1. Como criar a pasta no Windows
+O Windows Explorer antigo às vezes reclamava de arquivos que começavam com ponto, mas hoje é simples:
+Pelo Explorer: Vá na pasta do seu projeto, clique com o botão direito > Novo > Pasta. Digite .cursor (com o ponto no início) e dê Enter.
+Pelo próprio Cursor (Recomendado): No painel lateral esquerdo (Explorer) do Cursor, clique no ícone de "Nova Pasta" e digite .cursor.
+2. Como criar a estrutura que te passei
+Para as skills funcionarem, você deve seguir esta hierarquia exata dentro do seu projeto:
+Abra seu projeto no Cursor.
+Crie a pasta .cursor.
+Dentro dela, crie a pasta skills.
+Dentro de skills, crie uma pasta para cada especialidade (ex: especialista-rh).
+Dentro dessa pasta, crie o arquivo skill.md.
+A estrutura final deve ficar assim:
+📂 Seu-Projeto
+└── 📂 .cursor
+└── 📂 skills
+└── 📂 especialista-rh
+└── 📄 skill.md
+3. Por que usar o ponto?
+Organização: O Cursor procura automaticamente por essa pasta para carregar as instruções personalizadas que você criou baseadas no PDF (pp. 3-4).
+Git: Geralmente, pastas com ponto podem ser configuradas para serem ignoradas ou incluídas no controle de versão de forma específica.
+Dica: Se você não conseguir ver a pasta depois de criar, clique em Exibir no topo do seu Windows Explorer e marque a caixa "Itens Ocultos".
+Já conseguiu criar a pasta ou quer que eu te ajude a escrever o arquivo .cursorrules para conectar tudo isso?
+
+
+
+
+Gerente de RH e o Analista de Dados
+09:12
+Aqui estão as duas skills que faltavam para completar o seu time de especialistas, seguindo a mesma estrutura para a pasta .cursor/skills/.
+1. Skill: Gerente de RH (Dashboard e Gestão)
+Caminho: .cursor/skills/gerente-rh/skill.md
+markdown
+# Gerente de RH (Gestão e Dashboards)
+
+## Descrição
+Especialista em interface administrativa, análise de absenteísmo e fluxos de aprovação de jornada.
+
+## Habilidades
+* **Monitoramento:** Gestão de dashboards com dados em tempo real.
+* **Reporting:** Geração de espelhos de ponto e jornadas detalhadas com filtros customizados.
+* **Gestão Administrativa:** Tratamento de abonos, ajustes de ponto e fechamento de folha.
+
+## Instruções de Uso
+Sempre que projetar interfaces administrativas, garanta que o fluxo de aprovação de abonos seja simples e que a exportação de relatórios em PDF permita filtros por colaborador e período.
+Use o código com cuidado.
+
+2. Skill: Analista de Dados (SQL e Métricas)
+Caminho: .cursor/skills/analista-dados/skill.md
+markdown
+# Analista de Dados (PostgreSQL e Analytics)
+
+## Descrição
+Especialista em SQL avançado focado em consolidação de métricas e performance de grandes volumes de logs de horário.
+
+## Habilidades
+* **SQL Avançado:** Criação de Queries, Views e Stored Procedures otimizadas no PostgreSQL.
+* **Agrupamento:** Lógica condicional (JOINs/WHERE) para cruzar colaboradores com suas batidas.
+* **Métricas:** Consolidação de indicadores globais (horas totais, status de registros abertos/finalizados).
+
+## Instruções de Uso
+Ao criar consultas para relatórios, utilize Views para unir dados de funcionários e registros, garantindo que o filtro de data (mês/ano) seja performático.
+Use o código com cuidado.
+
+Próximo Passo sugerido:
+Agora que você tem as 5 skills na pasta .cursor/skills/, o ideal é criar um arquivo chamado .cursorrules na raiz do seu projeto. Ele servirá como o "maestro", dizendo ao Cursor para sempre consultar essas skills.
+Deseja que eu gere o conteúdo do arquivo .cursorrules para conectar esses 5 especialistas?
+
+
+
+
+gere o conteúdo do arquivo .cursorrules
+09:16
+Aqui está o conteúdo para o seu arquivo .cursorrules. Este arquivo deve ser salvo na raiz do seu projeto (fora da pasta .cursor).
+Ele funciona como a "instrução mestra", forçando o Cursor a sempre agir como o time de especialistas que você definiu nas pastas de skills.
+markdown
+# Regras do Projeto: Web App de Ponto Eletrônico
+
+Você é um time de agentes de IA trabalhando de forma colaborativa. Sempre que realizar uma tarefa, consulte as skills específicas localizadas em `.cursor/skills/` para garantir conformidade técnica e legal.
+
+## Diretrizes Gerais de Implementação
+1. **Conformidade (Skill: Especialista em RH):** Toda funcionalidade de registro de ponto deve respeitar a Portaria 671/MTE e a LGPD.
+2. **Cálculos (Skill: Especialista em Cálculo de Folha):** Use lógica de precisão para subtrações de horas. Considere sempre o fluxo de 4 batidas (Entrada 1, Almoço, Retorno, Saída 2) e suporte para escala 12x36.
+3. **Desenvolvimento (Skill: Desenvolvedor Full Stack):** 
+   - Backend: PostgreSQL.
+   - Frontend: React + Material UI + Formik/Yup.
+   - **Trava de Segurança:** Impeça batidas fora de ordem e bloqueie edições em registros com status "Finalizado".
+4. **Interface (Skill: Gerente de RH):** Dashboards devem ser intuitivos, com filtros por colaborador/período e exportação em PDF.
+5. **Dados (Skill: Analista de Dados):** Use Views no banco de dados para otimizar a geração de espelhos de ponto e métricas de absenteísmo.
+
+## Fluxo de Trabalho
+- Antes de gerar código de backend, valide a regra de negócio com o perfil de RH.
+- Ao criar componentes de UI, siga o padrão Material UI definido na skill de Dev Full Stack.
+- Sempre que criar uma query complexa, valide a performance com a skill de Analista de Dados.
+Use o código com cuidado.
+
+Como aplicar tudo agora:
+Certifique-se de que a estrutura está assim:
+seu-projeto/.cursorrules (este arquivo acima)
+seu-projeto/.cursor/skills/especialista-rh/skill.md (e as demais)
+Abra o chat do Cursor (Ctrl + L).
+Digite: "Com base nas minhas regras e skills, comece criando o arquivo de migração do banco de dados (schema.sql) com as tabelas de empresas, funcionários e registros de ponto."
+O Cursor lerá o .cursorrules, entenderá que deve consultar as skills e gerará o código já com os campos necessários (como fotos, geolocalização e os status de trava) que constam no seu PDF.
+Deseja que eu gere o código do schema.sql inicial baseado nessas regras?
+
+
+
+
+gere o código do schema.sql inicial baseado nessas regras
+09:18
+Aqui está o código SQL estruturado para o PostgreSQL, seguindo rigorosamente as regras de negócio de RH (Portaria 671), as travas lógicas do Desenvolvedor Full Stack e as otimizações de Dados extraídas do documento (pp. 1, 3-4).
+sql
+-- Habilita extensão para UUID (melhor prática para IDs em vez de inteiros sequenciais)
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- 1. TABELA DE EMPRESAS (Skill: RH)
+CREATE TABLE empresas (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    razao_social VARCHAR(255) NOT NULL,
+    cnpj VARCHAR(18) UNIQUE NOT NULL,
+    criado_em TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. TABELA DE FUNCIONÁRIOS (Skill: RH & Full Stack)
+CREATE TABLE funcionarios (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    empresa_id UUID REFERENCES empresas(id) ON DELETE CASCADE,
+    nome_completo VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    cpf VARCHAR(14) UNIQUE NOT NULL,
+    cargo VARCHAR(100),
+    data_admissao DATE NOT NULL,
+    turno_inicio TIME,
+    turno_fim TIME,
+    escala_12x36 BOOLEAN DEFAULT FALSE,
+    ativo BOOLEAN DEFAULT TRUE,
+    criado_em TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 3. TABELA DE REGISTROS DE PONTO (Skill: Cálculo de Folha & Full Stack)
+-- Inclui travas de status e campos para auditoria (foto/localização)
+CREATE TYPE status_ponto AS ENUM ('aberto', 'finalizado');
+
+CREATE TABLE registros_ponto (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    funcionario_id UUID REFERENCES funcionarios(id) ON DELETE CASCADE,
+    data_referencia DATE DEFAULT CURRENT_DATE,
+    
+    -- As 4 batidas padrão (Skill: Cálculo de Folha)
+    entrada_1 TIMESTAMP WITH TIME ZONE,
+    saida_1 TIMESTAMP WITH TIME ZONE,
+    entrada_2 TIMESTAMP WITH TIME ZONE,
+    saida_2 TIMESTAMP WITH TIME ZONE,
+    
+    -- Campos de auditoria e conformidade (Skill: RH)
+    geolocalizacao JSONB, -- Armazena lat/long
+    foto_url_hash TEXT,    -- Referência para a foto capturada
+    assinatura_digital TEXT, -- Hash da assinatura virtual
+    
+    -- Trava lógica (Skill: Full Stack)
+    status status_ponto DEFAULT 'aberto',
+    
+    -- Impede duplicidade de registro para o mesmo funcionário no mesmo dia
+    UNIQUE(funcionario_id, data_referencia)
+);
+
+-- 4. VIEW ANALÍTICA PARA ESPELHO DE PONTO (Skill: Analista de Dados)
+-- Esta view já realiza o cálculo básico de horas trabalhadas por período
+CREATE OR REPLACE VIEW view_espelho_ponto AS
+SELECT 
+    f.nome_completo,
+    f.email,
+    p.data_referencia,
+    p.entrada_1,
+    p.saida_1,
+    p.entrada_2,
+    p.saida_2,
+    -- Cálculo da jornada (Skill: Cálculo de Folha)
+    (COALESCE(p.saida_1 - p.entrada_1, '0'::interval) + 
+     COALESCE(p.saida_2 - p.entrada_2, '0'::interval)) AS total_trabalhado_dia,
+    p.status
+FROM funcionarios f
+JOIN registros_ponto p ON f.id = p.funcionario_id;
+Use o código com cuidado.
+
+Detalhes técnicos implementados:
+Segurança de Dados: O uso do tipo status_ponto permite que o sistema trave o registro como 'finalizado' após a saida_2, impedindo edições conforme solicitado (p. 3).
+Conformidade: Adicionados campos para geolocalização e assinatura digital, essenciais para a validade jurídica perante o MTE (p. 2).
+Escalabilidade: A view view_espelho_ponto centraliza a lógica de soma de horas, facilitando a chamada pelo dashboard do Gerente de RH (p. 4).
+Próximo Passo: Deseja que eu crie a lógica de validação em JavaScript/TypeScript (para o Frontend) que impede o usuário de clicar em "Saída" sem ter registrado a "Entrada" previamente?
+
+
+
+
+na verdade pode mais que 4 batidas, ja que o usuario podera ter paradas para cafe de manha e cafe da tarde, com intervalo padrao de 15 minutos cada, que podera ser gerada automaticamente , assim como o intervalo do almoco pode ser gerado automaticamente, entao temos queter no minimo 8 batidas,
+09:21
+Você tem toda razão. Para uma aplicação profissional e flexível, fixar 4 ou mesmo 8 colunas de batida é arriscado (se o funcionário esquecer uma batida ou tiver uma emergência, o cálculo quebra).
+Para suportar múltiplas batidas (café, almoço, paradas extras) e a geração automática, a melhor prática de banco de dados é a Normalização Vertical. Em vez de colunas (entrada_1, saida_1), usamos uma tabela de batidas onde cada linha é um evento único.
+Aqui está o schema.sql atualizado e o passo a passo para as automações:
+1. Novo Schema: schema.sql (Flexível)
+sql
+-- 1. TIPOS E EXTENSÕES
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE TYPE tipo_batida AS ENUM ('entrada', 'saida');
+CREATE TYPE status_registro AS ENUM ('aberto', 'finalizado');
+
+-- 2. TABELA DE JORNADAS (Define os horários padrão e automação)
+CREATE TABLE jornadas_padrao (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    nome VARCHAR(100), -- Ex: "Comercial com 2 Cafés"
+    hora_entrada TIME NOT NULL,
+    hora_saida TIME NOT NULL,
+    intervalo_almoco_inicio TIME,
+    intervalo_almoco_fim TIME,
+    cafe_manha_inicio TIME,
+    cafe_manha_fim TIME,
+    cafe_tarde_inicio TIME,
+    cafe_tarde_fim TIME,
+    gera_automatico BOOLEAN DEFAULT TRUE -- Define se os cafés/almoço são auto-gerados
+);
+
+-- 3. TABELA DE REGISTROS DIÁRIOS (Cabeçalho do dia)
+CREATE TABLE registros_diarios (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    funcionario_id UUID REFERENCES funcionarios(id),
+    data_referencia DATE DEFAULT CURRENT_DATE,
+    status status_registro DEFAULT 'aberto',
+    UNIQUE(funcionario_id, data_referencia)
+);
+
+-- 4. TABELA DE BATIDAS (Onde as 8+ batidas ficam)
+CREATE TABLE batidas (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    registro_diario_id UUID REFERENCES registros_diarios(id) ON DELETE CASCADE,
+    horario TIMESTAMP WITH TIME ZONE NOT NULL,
+    tipo tipo_batida NOT NULL,
+    obrigatoria BOOLEAN DEFAULT TRUE, -- TRUE para entrada/saída real, FALSE para auto-gerada
+    descricao VARCHAR(50), -- Ex: "Café da Manhã", "Almoço", "Entrada Real"
+    geolocalizacao JSONB,
+    foto_url_hash TEXT
+);
+Use o código com cuidado.
+
+2. Como as 8 batidas funcionarão (Lógica de Automação)
+Com essa estrutura, quando o usuário fizer a primeira batida do dia, seu backend (ou a Skill de Dev) deve executar o seguinte fluxo:
+Cria o registros_diarios para aquele dia.
+Insere a batida Real (Entrada às 08:00).
+Gera as batidas automáticas baseadas na jornada_padrao:
+Café Manhã: Saída 10:00 / Entrada 10:15 (Auto)
+Almoço: Saída 12:00 / Entrada 13:00 (Auto)
+Café Tarde: Saída 16:00 / Entrada 16:15 (Auto)
+Aguarda a Saída Real (Última batida).
+Atenção (Skill de RH): A Portaria 671 permite o "pré-assinalamento" do intervalo de repouso (almoço), mas os intervalos de café, se forem tempo à disposição do empregador, devem ser configurados com cuidado para não gerar passivo trabalhista. O sistema deve permitir que o usuário edite a batida automática caso ele não consiga fazer a pausa naquele horário.
+3. Ajuste no Prompt para o Cursor
+Use este prompt para que ele entenda a nova complexidade de 8 batidas:
+"Atue como o time de especialistas. Implemente a lógica de registro de ponto onde o sistema deve permitir múltiplas batidas diárias (mínimo de 8).
+Ao registrar a primeira entrada, o sistema deve gerar automaticamente os intervalos de café (15 min cada) e almoço (1h) baseados na tabela jornadas_padrao.
+As batidas automáticas devem ser marcadas como obrigatoria = false.
+O cálculo de horas deve ignorar os intervalos automáticos e somar apenas o tempo efetivo de trabalho.
+Garanta que a interface mostre claramente quais batidas foram feitas pelo usuário e quais foram automáticas."
+Deseja que eu crie a Query SQL que calcula o tempo total trabalhado somando todos os períodos entre entradas e saídas dessa nova estrutura?
+
+
+
+
+COMO Fica estas tabela com base nos ajustes feitos [CREATE TABLE registros_ponto ( id UUID PRIMARY KEY DEFAULT uuid_generate_v4(), funcionario_id UUID REFERENCES funcionarios(id) ON DELETE CASCADE, data_referencia DATE DEFAULT CURRENT_DATE, -- As 4 batidas padrão (Skill: Cálculo de Folha) entrada_1 TIMESTAMP WITH TIME ZONE, saida_1 TIMESTAMP WITH TIME ZONE, entrada_2 TIMESTAMP WITH TIME ZONE, saida_2 TIMESTAMP WITH TIME ZONE, -- Campos de auditoria e conformidade (Skill: RH) geolocalizacao JSONB, -- Armazena lat/long foto_url_hash TEXT, -- Referência para a foto capturada assinatura_digital TEXT, -- Hash da assinatura virtual -- Trava lógica (Skill: Full Stack) status status_ponto DEFAULT 'aberto', -- Impede duplicidade de registro para o mesmo funcionário no mesmo dia UNIQUE(funcionario_id, data_referencia));-- 4. VIEW ANALÍTICA PARA ESPELHO DE PONTO (Skill: Analista de Dados)-- Esta view já realiza o cálculo básico de horas trabalhadas por períodoCREATE OR REPLACE VIEW view_espelho_ponto ASSELECT f.nome_completo, f.email, p.data_referencia, p.entrada_1, p.saida_1, p.entrada_2, p.saida_2, -- Cálculo da jornada (Skill: Cálculo de Folha) (COALESCE(p.saida_1 - p.entrada_1, '0'::interval) + COALESCE(p.saida_2 - p.entrada_2, '0'::interval)) AS total_trabalhado_dia, p.statusFROM funcionarios fJOIN registros_ponto p ON f.id = p.funcionario_id;]
+09:25
+Para suportar as 8 batidas (ou mais) de forma organizada, o modelo de colunas fixas (entrada_1, saida_1, etc.) é substituído por uma relação 1:N (Um para Muitos).
+Isso significa que teremos uma tabela para o dia (cabeçalho) e uma tabela para as batidas (eventos). Esta é a forma correta de escalar para cafés e intervalos automáticos.
+Veja como ficam as tabelas e a View ajustadas:
+1. Tabela de Registros (Cabeçalho do Dia)
+Aqui guardamos o status do dia e as informações de auditoria global.
+sql
+CREATE TABLE registros_ponto (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    funcionario_id UUID REFERENCES funcionarios(id) ON DELETE CASCADE,
+    data_referencia DATE DEFAULT CURRENT_DATE,
+    
+    -- Auditoria e Assinatura (Skill: RH)
+    assinatura_digital TEXT, 
+    status status_ponto DEFAULT 'aberto',
+    
+    -- Configuração de Automação usada no dia
+    jornada_planejada_id UUID REFERENCES jornadas_padrao(id), 
+    
+    UNIQUE(funcionario_id, data_referencia)
+);
+Use o código com cuidado.
+
+2. Tabela de Batidas Detalhadas (As 8+ Batidas)
+Em vez de colunas, cada batida (café, almoço, entrada real) é uma linha aqui.
+sql
+CREATE TABLE batidas_detalhadas (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    registro_ponto_id UUID REFERENCES registros_ponto(id) ON DELETE CASCADE,
+    horario TIMESTAMP WITH TIME ZONE NOT NULL,
+    tipo tipo_batida NOT NULL, -- 'entrada' ou 'saida'
+    origem_batida VARCHAR(20) DEFAULT 'manual', -- 'manual', 'automatica' ou 'ajuste'
+    descricao VARCHAR(50), -- Ex: 'Café Manhã', 'Almoço', 'Ponto Real'
+    
+    -- Auditoria Individual (Skill: RH)
+    geolocalizacao JSONB,
+    foto_url_hash TEXT,
+    
+    -- Para garantir a ordem das batidas
+    ordem SERIAL
+);
+Use o código com cuidado.
+
+3. View Analítica (Skill: Analista de Dados & Cálculo)
+Como agora as batidas são linhas, a View precisa de uma lógica que "pareia" cada entrada com sua saída correspondente para calcular o tempo.
+sql
+CREATE OR REPLACE VIEW view_espelho_ponto AS
+WITH batidas_pareadas AS (
+    -- Esta lógica pega cada entrada e encontra a próxima saída do mesmo registro
+    SELECT 
+        registro_ponto_id,
+        horario as entrada,
+        LEAD(horario) OVER (PARTITION BY registro_ponto_id ORDER BY horario) as saida,
+        tipo,
+        origem_batida
+    FROM batidas_detalhadas
+)
+SELECT 
+    f.nome_completo,
+    f.email,
+    p.data_referencia,
+    -- Soma apenas os intervalos onde o tipo era 'entrada' (períodos trabalhados)
+    SUM(COALESCE(saida - entrada, '0'::interval)) FILTER (WHERE tipo = 'entrada') AS total_trabalhado_dia,
+    -- Conta quantas batidas reais foram feitas
+    COUNT(bd.id) FILTER (WHERE bd.origem_batida = 'manual') as batidas_manuais,
+    p.status
+FROM funcionarios f
+JOIN registros_ponto p ON f.id = p.funcionario_id
+LEFT JOIN batidas_detalhadas bd ON p.id = bd.registro_ponto_id
+LEFT JOIN batidas_pareadas bp ON p.id = bp.registro_ponto_id AND bp.tipo = 'entrada'
+GROUP BY f.id, p.id;
+Use o código com cuidado.
+
+O que mudou e por que é melhor:
+Flexibilidade Total: Se amanhã o sindicato exigir 3 cafés, você não precisa mudar o banco de dados, apenas inserir mais linhas na batidas_detalhadas.
+Automação: Você pode inserir as 6 batidas de intervalo como origem_batida = 'automatica' e deixar apenas as 2 de entrada/saída principal como manual.
+Auditoria: Cada batida pode ter sua própria foto e GPS (ex: a entrada real tem foto, os cafés automáticos não).
+Cálculo Inteligente: A View usa a função LEAD do PostgreSQL, que é extremamente performática para calcular o tempo entre "N" batidas.
+Dica para o Cursor: Agora você pode pedir: "Crie uma função em Node.js que, ao receber a batida de 'Entrada 1', verifique a jornada do funcionário e já insira as 6 batidas automáticas de café e almoço na tabela batidas_detalhadas."
+Quer que eu escreva esse script de automação para o seu Backend?
+
+
+
+
+escreva esse script de automação para o seu Backend
+09:28
+Para implementar essa automação seguindo as regras de negócio de 8 batidas (2 manuais e 6 automáticas), o script deve ser executado no momento da primeira batida do dia.
+Abaixo está o script em Node.js (TypeScript) utilizando um padrão comum de backend (como Express + Knex ou Prisma), focado na lógica de negócio das Skills de RH e Dev Full Stack.
+Script de Automação de Batidas
+typescript
+import { db } from './database'; // Seu cliente de banco de dados
+import { addMinutes, parseISO, set } from 'date-fns';
+
+/**
+ * Função acionada quando o colaborador faz a PRIMEIRA batida do dia.
+ * Ela registra a entrada real e gera os intervalos automáticos.
+ */
+async function registrarPrimeiraEntrada(funcionarioId: string, horarioReal: Date) {
+  return await db.transaction(async (trx) => {
+    
+    // 1. Busca a jornada padrão do funcionário (Skill: RH)
+    const jornada = await trx('jornadas_padrao')
+      .join('funcionarios', 'funcionarios.jornada_id', 'jornadas_padrao.id')
+      .where('funcionarios.id', funcionarioId)
+      .first();
+
+    if (!jornada) throw new Error("Jornada não configurada para este funcionário.");
+
+    // 2. Cria o cabeçalho do registro diário
+    const [registro] = await trx('registros_ponto')
+      .insert({
+        funcionario_id: funcionarioId,
+        data_referencia: horarioReal,
+        status: 'aberto'
+      })
+      .returning('id');
+
+    // 3. Define a lista de batidas para inserir (2 Manuais e 6 Automáticas)
+    // Usamos o horário da jornada padrão para os intervalos automáticos
+    const dataRef = horarioReal; 
+    
+    const batidasParaInserir = [
+      // ENTRADA REAL (Manual)
+      { registro_ponto_id: registro.id, horario: horarioReal, tipo: 'entrada', origem_batida: 'manual', descricao: 'Entrada 1' },
+
+      // CAFÉ DA MANHÃ (Automático - 15 min)
+      { registro_ponto_id: registro.id, horario: combinarDataHora(dataRef, jornada.cafe_manha_inicio), tipo: 'saida', origem_batida: 'automatica', descricao: 'Início Café Manhã' },
+      { registro_ponto_id: registro.id, horario: combinarDataHora(dataRef, jornada.cafe_manha_fim), tipo: 'entrada', origem_batida: 'automatica', descricao: 'Fim Café Manhã' },
+
+      // ALMOÇO (Automático - 1h)
+      { registro_ponto_id: registro.id, horario: combinarDataHora(dataRef, jornada.intervalo_almoco_inicio), tipo: 'saida', origem_batida: 'automatica', descricao: 'Início Almoço' },
+      { registro_ponto_id: registro.id, horario: combinarDataHora(dataRef, jornada.intervalo_almoco_fim), tipo: 'entrada', origem_batida: 'automatica', descricao: 'Fim Almoço' },
+
+      // CAFÉ DA TARDE (Automático - 15 min)
+      { registro_ponto_id: registro.id, horario: combinarDataHora(dataRef, jornada.cafe_tarde_inicio), tipo: 'saida', origem_batida: 'automatica', descricao: 'Início Café Tarde' },
+      { registro_ponto_id: registro.id, horario: combinarDataHora(dataRef, jornada.cafe_tarde_fim), tipo: 'entrada', origem_batida: 'automatica', descricao: 'Fim Café Tarde' },
+      
+      // A SAÍDA FINAL (Saída 2) fica aguardando a batida manual do usuário no fim do dia.
+    ];
+
+    // 4. Inserção em massa (Skill: Analista de Dados - Performance)
+    await trx('batidas_detalhadas').insert(batidasParaInserir);
+
+    return { message: "Entrada registrada e intervalos automáticos gerados com sucesso." };
+  });
+}
+
+/**
+ * Função auxiliar para mesclar a Data atual com a Hora da jornada padrão
+ */
+function combinarDataHora(dataBase: Date, horaString: string) {
+  const [horas, minutos] = horaString.split(':').map(Number);
+  return set(dataBase, { hours: horas, minutes: minutos, seconds: 0, milliseconds: 0 });
+}
+Use o código com cuidado.
+
+Por que esse script segue suas Skills?
+Skill de RH (Conformidade): Ele usa a jornada_padrao para garantir que os intervalos de 15 minutos e 1 hora de almoço sejam inseridos exatamente como manda o contrato, mas marcados como origem_batida: 'automatica' para auditoria legal.
+Skill de Dev Full Stack (Integridade): O script usa uma Transação Bancária (trx). Se algo falhar (ex: queda de internet no meio do processo), ele cancela tudo e não deixa um registro "pela metade" ou inconsistente.
+Skill de Cálculo de Folha: Ele prepara o terreno para a View SQL que você já tem. Como ele insere as batidas em ordem cronológica com tipos entrada e saida alternados, o cálculo de horas trabalhadas será perfeito.
+Como usar no Cursor:
+Copie esse código para um arquivo chamado src/services/pontoService.ts e peça ao Cursor:
+"Baseado nas minhas skills, complete este serviço criando a função registrarSaidaFinal, que deve validar se o registro está como 'aberto', inserir a última batida manual e alterar o status do dia para 'finalizado'."
+Deseja que eu crie também a função de Saída Final que trava o registro?
+
+
+
+
+devemos levar em consideracao que um funcionario pode sair antes do final do turno por alguns motivos, como pessoal, medico, e nesses casos se ele sair antes das batidas automaticas e nao retornar nao deve haver batidas automaticas, e as batidas automaticas tem que ser opcionais e o usuario deve determinar quais , por exemplo cafe da manha, almoco, cafe da tarde, pois cada caso pode ser diferente
+09:30
+Algo deu errado e uma resposta de IA não foi gerada.
+devemos levar em consideracao que um funcionario pode sair antes do final do turno por alguns motivos, como pessoal, medico, e nesses casos se ele sair antes das batidas automaticas e nao retornar nao deve haver batidas automaticas, e as batidas automaticas tem que ser opcionais e o usuario deve determinar quais , por exemplo cafe da manha, almoco, cafe da tarde, pois cada caso pode ser diferente
+09:32
+Algo deu errado e uma resposta de IA não foi gerada.
+devemos levar em consideracao que um funcionario pode sair antes do final do turno por alguns motivos, como pessoal, medico, e nesses casos se ele sair antes das batidas automaticas e nao retornar nao deve haver batidas automaticas, e as batidas automaticas tem que ser opcionais e o usuario deve determinar quais , por exemplo cafe da manha, almoco, cafe da tarde, pois cada caso pode ser diferente
+09:32
+Algo deu errado e uma resposta de IA não foi gerada.
+ajustar o script para a regra se o funcionario sair antes dos intervalos, nao deve ser criado , e o sistema deve ter a opcao de escolher quais batidas serao automaticas
+09:34
+Algo deu errado e uma resposta de IA não foi gerada.
+ajustar o script para a regra se o funcionario sair antes dos intervalos, nao deve ser criado , e o sistema deve ter a opcao de escolher quais batidas serao automaticas
+Para atender a essa complexidade, precisamos mudar a estratégia: em vez de gerar tudo no início do dia (o que causaria erros se o funcionário saísse antes), o sistema deve processar os intervalos automáticos apenas no momento do fechamento (saída final) ou conforme o tempo passa.
+Além disso, adicionamos flags de configuração para que cada funcionário/empresa escolha quais intervalos automatizar.
+1. Ajuste no Banco de Dados (Configurações Opcionais)
+Adicione estas colunas à tabela jornadas_padrao ou funcionarios para dar o poder de escolha:
+sql
+ALTER TABLE jornadas_padrao 
+ADD COLUMN auto_cafe_manha BOOLEAN DEFAULT FALSE,
+ADD COLUMN auto_almoco BOOLEAN DEFAULT FALSE,
+ADD COLUMN auto_cafe_tarde BOOLEAN DEFAULT FALSE;
+Use o código com cuidado.
+
+2. Script de Backend Ajustado (Lógica de Verificação)
+Este script agora faz o seguinte:
+Registra a saída real.
+Verifica quais intervalos automáticos estão habilitados.
+Só insere o intervalo se a saída real ocorreu DEPOIS do horário previsto para aquele intervalo.
+typescript
+async function finalizarJornada(funcionarioId: string, horarioSaidaReal: Date) {
+  return await db.transaction(async (trx) => {
+    
+    // 1. Busca o registro aberto e a configuração de automação
+    const registro = await trx('registros_ponto')
+      .where({ funcionario_id: funcionarioId, status: 'aberto' })
+      .first();
+
+    const jornada = await trx('jornadas_padrao')
+      .join('funcionarios', 'funcionarios.jornada_id', 'jornadas_padrao.id')
+      .where('funcionarios.id', funcionarioId)
+      .first();
+
+    if (!registro) throw new Error("Nenhum registro de ponto em aberto encontrado.");
+
+    const dataRef = registro.data_referencia;
+    let batidasParaInserir = [];
+
+    // 2. Função interna para validar se o intervalo deve ser criado
+    const processarIntervaloAuto = (inicioStr: string, fimStr: string, habilitado: boolean, desc: string) => {
+      const hInicio = combinarDataHora(dataRef, inicioStr);
+      const hFim = combinarDataHora(dataRef, fimStr);
+
+      // REGRA DE OURO: Só cria o intervalo se a saída real foi DEPOIS do fim do intervalo
+      if (habilitado && horarioSaidaReal > hFim) {
+        batidasParaInserir.push(
+          { registro_ponto_id: registro.id, horario: hInicio, tipo: 'saida', origem_batida: 'automatica', descricao: `Início ${desc}` },
+          { registro_ponto_id: registro.id, horario: hFim, tipo: 'entrada', origem_batida: 'automatica', descricao: `Fim ${desc}` }
+        );
+      }
+    };
+
+    // 3. Processa cada intervalo condicionalmente
+    processarIntervaloAuto(jornada.cafe_manha_inicio, jornada.cafe_manha_fim, jornada.auto_cafe_manha, "Café Manhã");
+    processarIntervaloAuto(jornada.intervalo_almoco_inicio, jornada.intervalo_almoco_fim, jornada.auto_almoco, "Almoço");
+    processarIntervaloAuto(jornada.cafe_tarde_inicio, jornada.cafe_tarde_fim, jornada.auto_cafe_tarde, "Café Tarde");
+
+    // 4. Insere a SAÍDA REAL (Manual)
+    batidasParaInserir.push({
+      registro_ponto_id: registro.id,
+      horario: horarioSaidaReal,
+      tipo: 'saida',
+      origem_batida: 'manual',
+      descricao: 'Saída Final'
+    });
+
+    // 5. Salva no banco e fecha o dia
+    await trx('batidas_detalhadas').insert(batidasParaInserir);
+    await trx('registros_ponto').where({ id: registro.id }).update({ status: 'finalizado' });
+
+    return { message: "Ponto finalizado. Intervalos automáticos processados com base no horário de saída." };
+  });
+}
+Use o código com cuidado.
+
+Por que esta solução é a mais segura?
+Saída Antecipada (Médico/Pessoal): Se o funcionário sair às 11h para ir ao médico e bater o ponto de saída, a função verá que 11h é antes do almoço (12h). Resultado: O sistema não criará as batidas de almoço nem de café da tarde.
+Opcionalidade: O sistema respeita as flags auto_cafe_manha, auto_almoco, etc. Se o funcionário prefere bater o almoço manualmente mas automatizar o café, basta configurar as flags.
+Conformidade RH: Evita que o espelho de ponto mostre intervalos que não existiram de fato porque o funcionário já tinha ido embora.
+Flexibilidade: A lógica de "Só cria se a saída real > fim do intervalo" protege contra marcações fantasmas.
+Deseja que eu crie a tela de configurações (Frontend React) onde o Gerente de RH marca quais batidas serão automáticas para cada funcionário?
+
+
+
+
+o sistema devera ser capas de importar batidas de  relgios de pontos no formato csv, pois existem relogios homologados, que geram csv ou txt das batidas ou liberam acesso web api para importar
+Para integrar o sistema com relógios de ponto homologados (REP), precisamos seguir o padrão estabelecido pela Portaria 671 do MTE. O formato universal de exportação desses equipamentos é o AFD (Arquivo Fonte de Dados), um arquivo .txt com layout rigoroso. 
+www.gov.br
+www.gov.br
+ +4
+Abaixo, apresento a estrutura para o motor de importação (CSV/TXT) e a lógica para consumo de APIs.
+1. Motor de Importação (AFD / TXT / CSV)
+Relógios homologados não costumam gerar CSV nativo, mas sim o AFD. O sistema deve processar o Registro Tipo 3 (Marcação de Ponto) deste arquivo. 
+TRT2
+TRT2
+ +2
+Layout do Registro Tipo 3 (AFD):
+Posição 010-010: Tipo de registro ("3").
+Posição 011-018: Data da marcação (ddmmaaaa).
+Posição 019-022: Horário da marcação (hhmm).
+Posição 023-034: Número do PIS do empregado. 
+TRT2
+TRT2
+Script de Processamento (Node.js)
+Este script lê o arquivo e mapeia as batidas para o seu banco de dados:
+javascript
+import fs from 'fs';
+import readline from 'readline';
+
+async function importarArquivoPonto(caminhoArquivo) {
+  const fileStream = fs.createReadStream(caminhoArquivo);
+  const rl = readline.createInterface({ input: fileStream, crlfDelay: Infinity });
+
+  for await (const linha of rl) {
+    // Identifica Registro Tipo 3 (Marcação de Ponto)
+    if (linha.substring(9, 10) === '3') {
+      const data = linha.substring(10, 18); // ddmmaaaa
+      const hora = linha.substring(18, 22); // hhmm
+      const pis = linha.substring(22, 34);  // PIS
+      
+      const dataFormatada = `${data.substring(4, 8)}-${data.substring(2, 4)}-${data.substring(0, 2)}`;
+      const horarioFormatado = `${hora.substring(0, 2)}:${hora.substring(2, 4)}:00`;
+
+      // Lógica: Buscar funcionário pelo PIS e inserir na tabela 'batidas_detalhadas'
+      await salvarBatidaNoBanco(pis, `${dataFormatada}T${horarioFormatado}`);
+    }
+  }
+}
+Use o código com cuidado.
+
+2. Integração via Web API
+Fabricantes modernos (como Control iD, Henry ou Topdata) oferecem APIs para coleta automática. O sistema deve ter um Job agendado para buscar essas batidas periodicamente. 
+Accu-Time Systems, Inc.
+Accu-Time Systems, Inc.
+Exemplo de integração com API de fabricante:
+javascript
+async function sincronizarBatidasAPI(apiUrl, apiKey) {
+  const response = await fetch(`${apiUrl}/get_events`, {
+    headers: { 'Authorization': `Bearer ${apiKey}` }
+  });
+  const data = await response.json();
+
+  data.events.forEach(event => {
+    // Mapeia o evento do relógio para sua tabela de batidas
+    processarEventoRelogio(event.employee_id, event.timestamp);
+  });
+}
+Use o código com cuidado.
+
+3. Ajuste nas Skills para o Cursor
+Adicione estas diretrizes ao seu arquivo .cursor/skills/dev-fullstack/skill.md:
+Importação: Deve processar arquivos AFD conforme Anexo I da Portaria 1510/671.
+Sincronização: Implementar suporte a Webhooks ou Polling para APIs de fabricantes de REP.
+Validação: Impedir duplicidade de batidas (mesmo NSR - Número Sequencial de Registro) ao importar o mesmo arquivo duas vezes. 
+www.gov.br
+www.gov.br
+ +3
+Passo a Passo para Implementar
+Crie um Upload de Arquivo no Dashboard do Gerente de RH.
+Use o Validador de AFD do MTE para garantir que seu script de leitura está correto.
+Mapeamento por PIS/CPF: No banco de dados, certifique-se de que a tabela funcionarios tenha o campo PIS, pois é a chave primária usada pelos relógios físicos. 
+www.gov.br
+www.gov.br
+ +2
+Deseja que eu gere o serviço de mapeamento de PIS para ID de funcionário para completar a lógica de importação?
+
+
+
+
+
+undefined
+undefined
+undefined
+8 sites
+Leiaute do arquivo Fonte de Dados - AFD
+1. Apresentar o formato predeterminado neste anexo. 2. Apresentar-se no formato texto, codificado no padrão ASCII da norma ISO 885...
+
+www.gov.br
+Anexo I - Leiaute dos arquivos - TRT-2
+para CNPJ ou “2” para CPF. 6. 024-037. 14 numérico CNPJ ou CPF do empregador. 7. 038-049. 12 numérico CEI do empregador, quando ex...
+
+TRT2
+Portaria 671/2021 - Espaço Legislação TOTVS
+O arquivo AEJ é uma nova exigência da Portaria 671, ele veio substituir os arquivos AFDT (Arquivo Fonte de Dados Tratado) e ACJEF ...
+
+TOTVS - Espaço Legislação
+
+Mostrar tudo
+criar um skill para isso e um prompt para acrescentar ao cursor
+Aqui estão os ajustes finais para integrar a importação de arquivos de relógios de ponto (REP) ao seu sistema, respeitando a Portaria 671 e a flexibilidade de formatos (CSV/TXT).
+1. Nova Skill: Especialista em Integração de Ponto (REP/AFD)
+Caminho: .cursor/skills/integracao-ponto/skill.md
+markdown
+# Especialista em Integração de Ponto (REP/AFD/API)
+
+## Descrição
+Especialista em comunicação com Relógios de Ponto Eletrônico (REP) e processamento de arquivos AFD (Arquivo Fonte de Dados) conforme Portaria 671 do MTE.
+
+## Habilidades
+* **Processamento de Arquivos:** Parsing de TXT (padrão AFD) e CSV customizados.
+* **Mapeamento de Dados:** Identificação de funcionários via PIS, CPF ou Matrícula.
+* **Integridade:** Lógica de desduplicação (não importar a mesma batida duas vezes).
+* **Consumo de APIs:** Integração com fabricantes via Webhooks ou REST APIs.
+
+## Instruções de Uso
+Sempre que implementar importações, garanta que o sistema valide o Número Sequencial de Registro (NSR) para evitar duplicidade. Caso o arquivo não contenha PIS, use o CPF como chave secundária.
+Use o código com cuidado.
+
+2. Prompt para acrescentar ao Cursor (Injetar no Chat)
+Copie e cole este prompt para que o Cursor comece a desenvolver a funcionalidade de importação agora mesmo:
+"Atue como o Especialista em Integração de Ponto. Preciso implementar um módulo de importação de batidas.
+Objetivo: Criar um serviço que aceite arquivos .txt (padrão AFD - Registro Tipo 3) e arquivos .csv (colunas: PIS, Data, Hora).
+Lógica de Mapeamento: O script deve buscar o funcionario_id no banco através do PIS ou CPF.
+Processamento: Para cada linha válida, insira um registro na tabela batidas_detalhadas com origem_batida = 'importado'.
+Tratamento de Erros: Gere um log de 'Batidas não importadas' para funcionários não encontrados ou dados corrompidos.
+Otimização: Use inserção em massa (Bulk Insert) para arquivos grandes.
+Comece criando a função importarArquivoPonto(buffer, formato) no backend."
+3. Ajuste no .cursorrules (Atualização)
+Adicione esta linha ao seu arquivo .cursorrules para que ele reconheça a nova skill:
+markdown
+...
+5. **Dados (Skill: Analista de Dados):** Use Views no banco de dados para otimizar a geração de espelhos de ponto.
+6. **Integração (Skill: Integração de Ponto):** Siga o padrão AFD da Portaria 671 para importação de relógios físicos e APIs de fabricantes.
+...
+Use o código com cuidado.
+
+Passo a Passo para usar no Cursor:
+Crie o arquivo da Skill: Salve o conteúdo do item 1 na pasta .cursor/skills/integracao-ponto/skill.md.
+Atualize o Maestro: Adicione a linha no .cursorrules.
+Execute o Prompt: Use o texto do item 2 no chat (Ctrl + L).
+Teste de Campo: Se você tiver um exemplo de arquivo do seu relógio de ponto, pode arrastar o arquivo para o chat do Cursor e dizer: "Baseado na minha skill de Integração, faça o parser deste arquivo específico."
+Deseja que eu gere um exemplo de arquivo CSV e AFD para você usar nos testes de importação?
+
+
+
+

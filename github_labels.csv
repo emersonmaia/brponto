@@ -1,0 +1,13 @@
+name,color,description
+area:db,1D76DB,Itens de modelagem SQL views indices e migracoes
+area:api,0E8A16,Endpoints validacoes e regras de negocio no backend
+area:frontend,5319E7,Interfaces React MUI e comportamento de tela
+area:compliance,B60205,Portaria 671 MTE LGPD e trilha de auditoria
+area:qa,FBCA04,Testes automatizados e qualidade
+tipo:story,C2E0C6,Entrega funcional de valor
+tipo:task,D4C5F9,Tarefa tecnica de suporte
+prioridade:critica,B60205,Alta urgencia e impacto
+prioridade:alta,D93F0B,Alta prioridade
+prioridade:media,FBCA04,Prioridade intermediaria
+status:blocked,000000,Bloqueada por dependencia externa ou interna
+status:ready,0E8A16,Pronta para desenvolvimento
